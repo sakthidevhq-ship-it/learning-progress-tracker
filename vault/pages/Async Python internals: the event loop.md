@@ -21,3 +21,6 @@ How asyncio works underneath: coroutines as generators, the event loop's ready q
 - [ ] Trace one iteration of asyncio's BaseEventLoop._run_once
 - [ ] Block the loop with a sync call, measure loop lag, fix with asyncio.to_thread
 - [ ] Benchmark the echo server: asyncio vs uvloop
+
+## Learnings
+- 2026-11-29 · A synchronous HTTP call inside an async def freezes the whole worker's event loop: the pincode extractor called get_openrouter_json_response_sync (2 s timeout, then a blocking Gemini fallback) without asyncio.to_thread, so every live call in that worker went silent ~3.5 s, twice because the extractor retries. The signature: every call in one process logs 'SLEEP TOO LONG' at the same instant while other worker processes on the host keep running, which rules out a host-level fault.
