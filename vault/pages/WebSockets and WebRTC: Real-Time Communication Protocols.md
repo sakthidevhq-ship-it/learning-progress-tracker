@@ -25,3 +25,7 @@ Overview of WebSocket and WebRTC technologies for real-time peer-to-peer communi
 - [[TCP/IP Basics]]
 
 ## Notes
+
+## Learnings
+- 2026-12-03 · Time to first speech on a web call (~3.0 s) is mostly the agent joining the Daily room (2.24 s), then a 0.5 s client-ready wait and 0.24 s to greet. Pre-joining the agent only saves the part not overlapped by the browser's own join (estimated 0.7-1.2 s); getting near 0.3-0.5 s means having both sides connected before the click, or playing a fixed greeting fetched at widget load while the agent joins underneath. One shared agent per room needs per-caller tracks (Daily canReceive) and custom transport work, since Pipecat runs one pipeline per room connection.
+- 2026-12-03 · WebSocket vs SmallWebRTC for a browser voice bot: a WebSocket carries any sample rate (8 kHz is the phone network, not the transport), but audio is uncompressed over TCP, ~256 kbps for 16 kHz mono versus 24-32 kbps with WebRTC's Opus over UDP, so weak mobile networks are its risk, and it can't do live video. WebRTC needs a TURN relay and routing changes. WebSocket fits the current deployment, so it's the faster spike for real numbers.
