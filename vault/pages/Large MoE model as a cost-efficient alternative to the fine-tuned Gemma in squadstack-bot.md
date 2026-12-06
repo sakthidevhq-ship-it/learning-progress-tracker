@@ -11,7 +11,7 @@ concepts:: [[Mixture of Experts]], [[Expert Caching]], [[Inference Cost]]
 prerequisites:: [[Mixture of Experts]]
 
 ## Summary
-Idea only, nothing explored yet. Explore whether a large mixture-of-experts model, run in a cost efficient way, could replace the current LLM (a fine-tuned Gemma) in squadstack-bot. Builds on the MoE Expert Offloading Bench project.
+Idea only: no experiment has been run, and the InferencePad plan lists it as an idea. A first look on 23 Nov at the workload shape and the baseline to beat is in Learnings below. Explore whether a large mixture-of-experts model, run in a cost efficient way, could replace the current LLM (a fine-tuned Gemma) in squadstack-bot. Builds on the MoE Expert Offloading Bench project (InferencePad).
 
 ## Key Takeaways
 - A MoE model uses only a few experts per token and usage is skewed (gpt-oss-20b at a 4 GB cap: the most used quarter of experts covers 67% of picks), so the memory that must be fast can be much smaller than the model. Not yet checked against squadstack-bot's needs.
