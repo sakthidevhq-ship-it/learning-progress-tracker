@@ -12,7 +12,6 @@ tags:: sockets, beej
 source:: https://beej.us/guide/bgnet/
 ingested:: [[2026-07-09]]
 state:: collected
-planned:: 2026-11
 my-priority:: someday
 
 ## Summary

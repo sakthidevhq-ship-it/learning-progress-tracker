@@ -11,7 +11,6 @@ tags:: cs144, stanford, networking
 source:: https://cs144.github.io/
 ingested:: [[2026-11-07]]
 state:: collected
-planned:: 2026-11
 my-priority:: someday
 note:: Ask Codex or an LLM to read the course content and generate a sample weekend-project lab manual, then do the checkpoints one by one.
 

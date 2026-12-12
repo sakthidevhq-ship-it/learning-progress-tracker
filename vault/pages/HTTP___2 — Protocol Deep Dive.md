@@ -12,7 +12,6 @@ tags:: http2, web
 source:: /private/tmp/http2.md
 ingested:: [[2026-07-09]]
 state:: collected
-planned:: 2026-11
 my-priority:: someday
 
 ## Summary
