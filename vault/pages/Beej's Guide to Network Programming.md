@@ -11,10 +11,9 @@ concepts:: [[Socket API]], [[TCP/UDP]], [[select/poll/epoll]], [[Non-Blocking IO
 tags:: sockets, beej
 source:: https://beej.us/guide/bgnet/
 ingested:: [[2026-07-09]]
-state:: picked
-picked:: [[2026-11-07]]
+state:: collected
 planned:: 2026-11
-my-priority:: now
+my-priority:: someday
 
 ## Summary
 The classic guide to Unix network programming with sockets. Covers socket API, TCP/UDP, client-server architecture, select/poll/epoll, non-blocking I/O, and building a simple HTTP server. Practical C code throughout.
