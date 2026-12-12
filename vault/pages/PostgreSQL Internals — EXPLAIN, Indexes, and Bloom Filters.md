@@ -25,3 +25,6 @@ Deep dive into PostgreSQL internals: reading and visualizing EXPLAIN ANALYZE out
 - [[Database Basics]]
 
 ## Notes
+
+## Learnings
+- 2026-12-12 · Plan-time partition pruning only happens when the partition key reaches the planner as a value on the partitioned table itself. A key reached through a relation (campaign__business=...), a Subquery/OuterRef or a (SELECT ...) only narrows at run time, so every partition stays in the plan: 4.2 ms planning vs 0.3 ms execution in our case, and planning cost grows with each new partition. Check with EXPLAIN (ANALYZE, BUFFERS) that the plan lists only the expected partitions.
