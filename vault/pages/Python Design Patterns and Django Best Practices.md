@@ -25,3 +25,6 @@ Design patterns applied to Python: factory, observer, strategy, state machines (
 - [[Python]]
 
 ## Notes
+
+## Learnings
+- 2026-12-22 · A model field named after one provider (onextel_pending_call_threshold) is the kind of migration reviewers push back on: every new provider means another column, migration and code branch, so put the threshold on the provider or account model, or in a small (config, provider, threshold) table. Field validators like MinValueValidator only run in forms and admin, not on .save(), .update() or bulk_create(), so a bad value can still get in; enforce it with a CheckConstraint, and fall back with 'is not None' rather than 'or' so a real value isn't mistaken for blank.
